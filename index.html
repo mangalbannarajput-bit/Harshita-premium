@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Harshita Tour & Travels | Premium Booking</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3f5f8;color:#222}
+header{background:linear-gradient(135deg,#650000,#c62828);color:#fff;text-align:center;padding:25px 15px}
+header h1{font-size:26px}
+header p{margin-top:7px}
+nav{background:#222;display:flex;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap}
+nav button{width:auto;margin:0;padding:10px 15px;background:#fff;color:#222;font-size:14px}
+.container{width:94%;max-width:1000px;margin:22px auto}
+.card{background:#fff;padding:22px;border-radius:16px;margin-bottom:22px;box-shadow:0 5px 18px #00000012}
+h2{color:#8b0000;margin-bottom:18px}
+h3{margin-bottom:12px;color:#8b0000}
+label{display:block;font-weight:bold;margin:10px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+button{border:0;border-radius:9px;padding:13px 17px;background:#8b0000;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
+button.secondary{background:#333}
+button.green{background:#187b35}
+button.danger{background:#b00020}
+button.light{background:#eee;color:#222}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;padding:18px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #0001}
+.stat b{display:block;font-size:23px;color:#8b0000;margin-top:7px}
+.result{padding:16px;border-radius:10px;margin-top:15px;white-space:pre-line;line-height:1.7}
+.success{background:#e8f5e9;color:#155d20}
+.error{background:#ffebee;color:#a00000}
+.hidden{display:none!important}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px;min-width:800px}
+th,td{padding:9px;border:1px solid #ddd;text-align:left;font-size:13px}
+th{background:#8b0000;color:white}
+.badge{padding:4px 8px;border-radius:20px;background:#eee}
+.receipt{background:#fff;padding:25px;border:2px solid #8b0000;border-radius:12px;line-height:1.8}
+.receipt-title{text-align:center;color:#8b0000;font-size:24px;font-weight:bold}
+.total{font-size:20px;font-weight:bold}
+footer{text-align:center;background:#222;color:#fff;padding:22px;margin-top:30px}
+@media(max-width:650px){
+.row,.stats{grid-template-columns:1fr}
+header h1{font-size:21px}
+.card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚩 HARSHITA TOUR & TRAVELS 🚩</h1>
+<p>सुरक्षित • आरामदायक • भरोसेमंद • यादगार यात्रा</p>
+</header>
+
+<nav>
+<button onclick="showPage('booking')">📝 Booking</button>
+<button onclick="showPage('search')">🔎 Search</button>
+<button onclick="showPage('admin')">👨‍💼 Admin</button>
+<button onclick="showPage('receipt')">🧾 Receipt</button>
+</nav>
+
+<!-- BOOKING -->
+<section id="booking" class="page container">
+
+<div class="card">
+<h2>📝 New Booking</h2>
+
+<form id="bookingForm">
+
+<label>ग्राहक का नाम</label>
+<input id="customerName" required placeholder="पूरा नाम">
+
+<label>मोबाइल नंबर</label>
+<input id="mobile" required maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल">
+
+<div class="row">
+<div>
+<label>यात्रा</label>
+<select id="journey" required>
+<option value="">यात्रा चुनें</option>
+<option>रामदेवरा</option>
+<option>सांवरिया सेठ</option>
+<option>उज्जैन महाकालेश्वर</option>
+<option>खाटू श्याम</option>
+<option>पुष्कर</option>
+<option>जोधपुर</option>
+<option>अन्य</option>
+</select>
+</div>
+
+<div>
+<label>यात्रा तारीख</label>
+<input type="date" id="date" required>
+</div>
+</div>
+
+<div class="row">
+<div>
+<label>यात्री संख्या</label>
+<input type="number" id="passengers" min="1" value="1" required>
+</div>
+
+<div>
+<label>सीट नंबर</label>
+<input id="seat" placeholder="A1, A2">
+</div>
+</div>
+
+<label>Pickup Point</label>
+<input id="pickup" required placeholder="कहाँ से बैठना है?">
+
+<label>Vehicle</label>
+<select id="vehicle">
+<option value="">वाहन चुनें</option>
+<option>Eeco</option>
+<option>Ertiga</option>
+<option>Car</option>
+<option>Bus</option>
+</select>
+
+<div class="row">
+<div>
+<label>कुल राशि ₹</label>
+<input type="number" id="total" min="0" value="0">
+</div>
+
+<div>
+<label>Advance ₹</label>
+<input type="number" id="advance" min="0" value="0">
+</div>
+</div>
+
+<label>बाकी राशि ₹</label>
+<input type="number" id="remaining" readonly value="0">
+
+<button type="submit">🚩 Confirm Booking</button>
+
+</form>
+
+<div id="bookingResult"></div>
+</div>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page container hidden">
+
+<div class="card">
+<h2>🔎 Booking Search</h2>
+
+<label>Booking ID</label>
+<input id="searchId" placeholder="HTT-2026-1234">
+
+<button onclick="searchBooking()">🔎 Search Booking</button>
+
+<div id="searchResult"></div>
+</div>
+
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page container hidden">
+
+<div id="loginBox" class="card">
+<h2>🔐 Admin Login</h2>
+<label>Admin PIN</label>
+<input type="password" id="adminPin" placeholder="PIN डालें">
+<button onclick="loginAdmin()">Login</button>
+<div id="loginResult"></div>
+</div>
+
+<div id="adminPanel" class="hidden">
+
+<div class="stats">
+<div class="stat">Total Bookings<b id="count">0</b></div>
+<div class="stat">Collection<b id="collection">₹0</b></div>
+<div class="stat">Remaining<b id="due">₹0</b></div>
+<div class="stat">Passengers<b id="people">0</b></div>
+</div>
+
+<div class="card">
+<h2>👨‍💼 Admin Dashboard</h2>
+
+<button class="green" onclick="refreshAdmin()">🔄 Refresh</button>
+<button class="secondary" onclick="logoutAdmin()">Logout</button>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Customer</th>
+<th>Journey</th>
+<th>Date</th>
+<th>Passenger</th>
+<th>Total</th>
+<th>Advance</th>
+<th>Remaining</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="bookingTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>📒 Ledger</h2>
+<div id="ledger"></div>
+</div>
+
+</div>
+</section>
+
+<!-- RECEIPT -->
+<section id="receipt" class="page container hidden">
+
+<div class="card">
+<h2>🧾 Premium Receipt</h2>
+
+<label>Booking ID</label>
+<input id="receiptId" placeholder="HTT-2026-1234">
+
+<button onclick="makeReceipt()">Generate Receipt</button>
+
+<div id="receiptBox"></div>
+</div>
+
+</section>
+
+<footer>
+🚩 Harshita Tour & Travels 🚩<br>
+सुरक्षित • आरामदायक • भरोसेमंद
+</footer>
+
+<script>
+
+const ADMIN_PIN="1234";
+
+function bookings(){
+return JSON.parse(localStorage.getItem("htt_bookings")||"[]");
+}
+
+function save(data){
+localStorage.setItem("htt_bookings",JSON.stringify(data));
+}
+
+function id(){
+let d=new Date();
+let n=Math.floor(1000+Math.random()*9000);
+return "HTT-"+d.getFullYear()+"-"+n;
+}
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+if(page==="admin"&&sessionStorage.getItem("htt_admin")==="yes")refreshAdmin();
+}
+
+document.getElementById("total").addEventListener("input",calc);
+document.getElementById("advance").addEventListener("input",calc);
+
+function calc(){
+let t=Number(document.getElementById("total").value)||0;
+let a=Number(document.getElementById("advance").value)||0;
+document.getElementById("remaining").value=Math.max(t-a,0);
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let mobile=document.getElementById("mobile").value.trim();
+let total=Number(document.getElementById("total").value)||0;
+let advance=Number(document.getElementById("advance").value)||0;
+
+if(!/^[6-9]\d{9}$/.test(mobile)){
+show("bookingResult","❌ सही 10 अंकों का मोबाइल नंबर डालें","error");
+return;
+}
+
+if(advance>total){
+show("bookingResult","❌ Advance कुल राशि से अधिक नहीं हो सकती","error");
+return;
+}
+
+let b={
+bookingId:id(),
+customerName:document.getElementById("customerName").value.trim(),
+mobile,
+journey:document.getElementById("journey").value,
+journeyDate:document.getElementById("date").value,
+passengers:Number(document.getElementById("passengers").value)||1,
+seatNumber:document.getElementById("seat").value.trim(),
+pickupPoint:document.getElementById("pickup").value.trim(),
+vehicle:document.getElementById("vehicle").value,
+totalAmount:total,
+advanceAmount:advance,
+remainingAmount:Math.max(total-advance,0),
+status:"Pending",
+createdAt:new Date().toISOString()
+};
+
+let data=bookings();
+data.push(b);
+save(data);
+
+localStorage.setItem("htt_last_booking",b.bookingId);
+
+show("bookingResult",
+`✅ BOOKING SUCCESSFUL
+
+Booking ID: ${b.bookingId}
+
+ग्राहक: ${b.customerName}
+मोबाइल: ${b.mobile}
+यात्रा: ${b.journey}
+तारीख: ${b.journeyDate}
+यात्री: ${b.passengers}
+
+कुल राशि: ₹${b.totalAmount}
+Advance: ₹${b.advanceAmount}
+बाकी: ₹${b.remainingAmount}
+
+Status: ${b.status}
+
+कृपया Booking ID संभालकर रखें।`,"success");
+
+this.reset();
+document.getElementById("remaining").value=0;
+
+});
+
+function show(id,text,type){
+let x=document.getElementById(id);
+x.textContent=text;
+x.className="result "+type;
+}
+
+function findById(id){
+return bookings().find(x=>x.bookingId.toUpperCase()===id.toUpperCase());
+}
+
+function searchBooking(){
+
+let id=document.getElementById("searchId").value.trim();
+let b=findById(id);
+
+if(!b){
+show("searchResult","❌ Booking नहीं मिली।","error");
+return;
+}
+
+show("searchResult",
+`✅ BOOKING FOUND
+
+Booking ID: ${b.bookingId}
+ग्राहक: ${b.customerName}
+मोबाइल: ${b.mobile}
+यात्रा: ${b.journey}
+तारीख: ${b.journeyDate}
+यात्री: ${b.passengers}
+सीट: ${b.seatNumber||"-"}
+Pickup: ${b.pickupPoint}
+Vehicle: ${b.vehicle||"-"}
+
+कुल राशि: ₹${b.totalAmount}
+Advance: ₹${b.advanceAmount}
+बाकी: ₹${b.remainingAmount}
+
+Status: ${b.status}`,"success");
+}
+
+function loginAdmin(){
+
+if(document.getElementById("adminPin").value===ADMIN_PIN){
+
+sessionStorage.setItem("htt_admin","yes");
+
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("adminPanel").classList.remove("hidden");
+
+refreshAdmin();
+
+}else{
+
+show("loginResult","❌ गलत Admin PIN","error");
+
+}
+}
+
+function logoutAdmin(){
+sessionStorage.removeItem("htt_admin");
+location.reload();
+}
+
+function refreshAdmin(){
+
+if(sessionStorage.getItem("htt_admin")!=="yes")return;
+
+let data=bookings();
+
+document.getElementById("count").textContent=data.length;
+
+document.getElementById("collection").textContent=
+"₹"+data.reduce((s,b)=>s+Number(b.advanceAmount),0);
+
+document.getElementById("due").textContent=
+"₹"+data.reduce((s,b)=>s+Number(b.remainingAmount),0);
+
+document.getElementById("people").textContent=
+data.reduce((s,b)=>s+Number(b.passengers),0);
+
+let html="";
+
+data.forEach((b,i)=>{
+
+html+=`
+<tr>
+<td>${b.bookingId}</td>
+<td>${b.customerName}</td>
+<td>${b.journey}</td>
+<td>${b.journeyDate}</td>
+<td>${b.passengers}</td>
+<td>₹${b.totalAmount}</td>
+<td>₹${b.advanceAmount}</td>
+<td>₹${b.remainingAmount}</td>
+<td>
+<select onchange="changeStatus(${i},this.value)">
+<option ${b.status==="Pending"?"selected":""}>Pending</option>
+<option ${b.status==="Confirmed"?"selected":""}>Confirmed</option>
+<option ${b.status==="Completed"?"selected":""}>Completed</option>
+<option ${b.status==="Cancelled"?"selected":""}>Cancelled</option>
+</select>
+</td>
+<td>
+<button class="light" onclick="receiptFrom('${b.bookingId}')">Receipt</button>
+<button class="danger" onclick="deleteBooking(${i})">Delete</button>
+</td>
+</tr>`;
+
+});
+
+document.getElementById("bookingTable").innerHTML=html;
+
+document.getElementById("ledger").innerHTML=`
+<p><b>Total Bookings:</b> ${data.length}</p>
+<p><b>Total Collection:</b> ₹${data.reduce((s,b)=>s+Number(b.advanceAmount),0)}</p>
+<p><b>Total Remaining:</b> ₹${data.reduce((s,b)=>s+Number(b.remainingAmount),0)}</p>
+<p><b>Total Passengers:</b> ${data.reduce((s,b)=>s+Number(b.passengers),0)}</p>
+`;
+
+}
+
+function changeStatus(index,status){
+let data=bookings();
+data[index].status=status;
+save(data);
+refreshAdmin();
+}
+
+function deleteBooking(index){
+
+if(!confirm("क्या यह booking delete करनी है?"))return;
+
+let data=bookings();
+data.splice(index,1);
+save(data);
+refreshAdmin();
+
+}
+
+function makeReceipt(){
+
+let id=document.getElementById("receiptId").value.trim();
+let b=findById(id);
+
+if(!b){
+document.getElementById("receiptBox").innerHTML=
+'<div class="result error">❌ Booking नहीं मिली।</div>';
+return;
+}
+
+renderReceipt(b);
+
+}
+
+function receiptFrom(id){
+document.getElementById("receiptId").value=id;
+showPage("receipt");
+renderReceipt(findById(id));
+}
+
+function renderReceipt(b){
+
+document.getElementById("receiptBox").innerHTML=`
+
+<div class="receipt">
+
+<div class="receipt-title">
+🚩 HARSHITA TOUR & TRAVELS 🚩
+</div>
+
+<p style="text-align:center">
+सुरक्षित • आरामदायक • भरोसेमंद यात्रा
+</p>
+
+<hr><br>
+
+<p><b>Booking ID:</b> ${b.bookingId}</p>
+<p><b>Customer:</b> ${b.customerName}</p>
+<p><b>Mobile:</b> ${b.mobile}</p>
+<p><b>Journey:</b> ${b.journey}</p>
+<p><b>Date:</b> ${b.journeyDate}</p>
+<p><b>Passengers:</b> ${b.passengers}</p>
+<p><b>Seat:</b> ${b.seatNumber||"-"}</p>
+<p><b>Pickup:</b> ${b.pickupPoint}</p>
+<p><b>Vehicle:</b> ${b.vehicle||"-"}</p>
+
+<hr>
+
+<p><b>Total Amount:</b> ₹${b.totalAmount}</p>
+<p><b>Advance Paid:</b> ₹${b.advanceAmount}</p>
+<p class="total"><b>Remaining:</b> ₹${b.remainingAmount}</p>
+<p><b>Status:</b> ${b.status}</p>
+
+<hr>
+
+<p style="text-align:center">
+🙏 धन्यवाद! Harshita Tour & Travels के साथ यात्रा करने के लिए।
+</p>
+
+<button onclick="printReceipt()">🖨️ Print Receipt</button>
+<button class="green" onclick="whatsappReceipt('${b.bookingId}')">📲 WhatsApp</button>
+
+</div>`;
+
+}
+
+function printReceipt(){
+window.print();
+}
+
+function whatsappReceipt(id){
+
+let b=findById(id);
+if(!b)return;
+
+let text=
+`🚩 *HARSHITA TOUR & TRAVELS* 🚩
+
+*Booking Confirmation*
+
+Booking ID: ${b.bookingId}
+Customer: ${b.customerName}
+Mobile: ${b.mobile}
+Journey: ${b.journey}
+Date: ${b.journeyDate}
+Passengers: ${b.passengers}
+Seat: ${b.seatNumber||"-"}
+Pickup: ${b.pickupPoint}
+Vehicle: ${b.vehicle||"-"}
+
+Total: ₹${b.totalAmount}
+Advance: ₹${b.advanceAmount}
+Remaining: ₹${b.remainingAmount}
+
+Status: ${b.status}
+
+🙏 धन्यवाद
+Harshita Tour & Travels`;
+
+window.open(
+"https://wa.me/?text="+encodeURIComponent(text),
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+  </html>
